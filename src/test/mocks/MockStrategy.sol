@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 pragma solidity 0.8.9;
 
-import {ERC20} from "solmate/erc20/ERC20.sol";
+import {ERC20} from "solmate/tokens/ERC20.sol";
 import {SafeTransferLib} from "solmate/utils/SafeTransferLib.sol";
 import {FixedPointMathLib} from "solmate/utils/FixedPointMathLib.sol";
 
@@ -29,18 +29,18 @@ contract MockStrategy is ERC20("Mock cToken Strategy", "cMOCK", 18), ERC20Strate
         return UNDERLYING;
     }
 
-    function mint(uint256 underlyingAmount) external override returns (uint256) {
-        _mint(msg.sender, underlyingAmount.fdiv(exchangeRate(), BASE_UNIT));
+    function mint(uint256 amount) external override returns (uint256) {
+        _mint(msg.sender, amount.fdiv(exchangeRate(), BASE_UNIT));
 
-        UNDERLYING.safeTransferFrom(msg.sender, address(this), underlyingAmount);
+        UNDERLYING.safeTransferFrom(msg.sender, address(this), amount);
 
         return 0;
     }
 
-    function redeemUnderlying(uint256 underlyingAmount) external override returns (uint256) {
-        _burn(msg.sender, underlyingAmount.fdiv(exchangeRate(), BASE_UNIT));
+    function redeemUnderlying(uint256 amount) external override returns (uint256) {
+        _burn(msg.sender, amount.fdiv(exchangeRate(), BASE_UNIT));
 
-        UNDERLYING.safeTransfer(msg.sender, underlyingAmount);
+        UNDERLYING.safeTransfer(msg.sender, amount);
 
         return 0;
     }
